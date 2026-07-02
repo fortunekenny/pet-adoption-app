@@ -1,4 +1,4 @@
-[
+export default [
   {
     "id": 1,
     "name": "buddy",
@@ -14,5 +14,13 @@
     "breed": "siamese",
     "age": 3,
     "status": "available"
+  },
+  {
+    "id": 3,
+    "name": "lily",
+    "species": "goat",
+    "breed": "none",
+    "age": 1,
+    "status": "available"
   }
-]
+];

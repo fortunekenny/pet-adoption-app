@@ -1,16 +1,20 @@
 import fs from "fs/promises";
 import path from "path";
+import { pathToFileURL } from "url";
 import Pet from "../models/pet.js";
+import petsData from "../../data/pets.js";
 
 class PetClass {
   constructor() {
-    this.filePath = path.join(process.cwd(), "data", "pets.json");
+    this.filePath = path.join(process.cwd(), "data", "pets.js");
+    this.pets = petsData;
   }
 
   async readAllPets() {
     try {
-      const data = await fs.readFile(this.filePath, "utf-8");
-      return JSON.parse(data);
+      const fileUrl = pathToFileURL(this.filePath).href + `?t=${Date.now()}`;
+      const module = await import(fileUrl);
+      return module.default;
     } catch (error) {
       console.error("Error reading pets file:", error);
       throw error;
@@ -19,7 +23,8 @@ class PetClass {
 
   async writeAllPets(pets) {
     try {
-      await fs.writeFile(this.filePath, JSON.stringify(pets, null, 2));
+      const content = `export default ${JSON.stringify(pets, null, 2)};`;
+      await fs.writeFile(this.filePath, content);
     } catch (error) {
       console.error("Error writing pets file:", error);
       throw error;
