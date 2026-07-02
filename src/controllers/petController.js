@@ -1,5 +1,4 @@
 import petClass from "../classes/petClass.js";
-import Pet from "../models/pet.js";
 
 class PetController {
   constructor() {

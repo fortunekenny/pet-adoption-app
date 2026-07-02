@@ -22,5 +22,13 @@ export default [
     "breed": "none",
     "age": 1,
     "status": "available"
+  },
+  {
+    "id": 4,
+    "name": "bun",
+    "species": "dog",
+    "breed": "hound",
+    "age": 4,
+    "status": "available"
   }
 ];
