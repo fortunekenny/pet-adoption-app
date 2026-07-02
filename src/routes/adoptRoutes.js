@@ -7,6 +7,7 @@ import AdoptAppClass from "../classes/adoptAppClass.js";
 const adoptAppClass = new AdoptAppClass();
 const adoptApplicationController = new AdoptController(adoptAppClass);
 
+
 router.get("/applications", (req, res) =>
   adoptApplicationController.findAllApplications(req, res),
 );
