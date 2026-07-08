@@ -1,10 +1,10 @@
 export default [
   {
     "id": 1,
-    "name": "buddy",
+    "name": "Buddy Updated",
     "species": "dog",
-    "breed": "rotweiler",
-    "age": 2,
+    "breed": "Local Dog",
+    "age": 4,
     "status": "available"
   },
   {
@@ -29,6 +29,14 @@ export default [
     "species": "dog",
     "breed": "hound",
     "age": 4,
+    "status": "available"
+  },
+  {
+    "id": 5,
+    "name": "Jack",
+    "species": "dog",
+    "breed": "German Shephard",
+    "age": 2,
     "status": "available"
   }
 ];

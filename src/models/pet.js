@@ -31,6 +31,14 @@ class Pet {
     }
   }
 
+  //filter pets by species
+  static filterBySpecies(pets, species) {
+    if (!species) return pets;
+    return pets.filter(pet => 
+      pet.species.toLowerCase() === species.toLowerCase()
+    );
+  }
+
   toJSON() {
     return {
       id: this.id,

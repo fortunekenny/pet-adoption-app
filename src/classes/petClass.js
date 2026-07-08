@@ -31,13 +31,19 @@ class PetClass {
     }
   }
 
-  async findAllPets() {
+ async findAllPets(species = null) {
     const pets = await this.readAllPets();
-    return pets.map(
+    const petObjects = pets.map(
       (pet) =>
-        new Pet(pet.id, pet.name, pet.species, pet.breed, pet.age, pet.status),
+        new Pet(pet.id, pet.name, pet.species, pet.breed, pet.age, pet.status)
     );
+    // Apply filter if species is provided
+    if (species) {
+      return Pet.filterBySpecies(petObjects, species);
+    }
+    return petObjects;
   }
+
 
   async findPetById(id) {
     const pets = await this.readAllPets();
