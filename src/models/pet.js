@@ -1,11 +1,13 @@
 class Pet {
-  constructor(id, name, species, breed, age, status) {
+  constructor(id, name, species, breed, age, status, createdAt = null, updatedAt = null) {
     this.id = id;
     this.name = name;
     this.species = species;
     this.breed = breed;
     this.age = age;
     this.status = status;
+    this.createdAt = createdAt || new Date().toISOString();
+    this.updatedAt = updatedAt || new Date().toISOString();
   }
 
   validate() {
@@ -47,6 +49,8 @@ class Pet {
       breed: this.breed,
       age: this.age,
       status: this.status,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt
     };
   }
 }

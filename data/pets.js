@@ -1,11 +1,13 @@
 export default [
   {
     "id": 1,
-    "name": "Buddy Updated",
+    "name": "Buddy Updated-Time",
     "species": "dog",
     "breed": "Local Dog",
     "age": 4,
-    "status": "available"
+    "status": "available",
+    "createdAt": "2026-07-08T15:41:49.695Z",
+    "updatedAt": "Wed Jul 08 2026"
   },
   {
     "id": 2,
@@ -38,5 +40,15 @@ export default [
     "breed": "German Shephard",
     "age": 2,
     "status": "available"
+  },
+  {
+    "id": 6,
+    "name": "Maxwell",
+    "species": "dog",
+    "breed": "German Shepherd",
+    "age": 3,
+    "status": "available",
+    "createdAt": "2026-07-08T15:40:58.411Z",
+    "updatedAt": "2026-07-08T15:40:58.412Z"
   }
 ];

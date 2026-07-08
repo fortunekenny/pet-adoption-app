@@ -35,7 +35,7 @@ class PetClass {
     const pets = await this.readAllPets();
     const petObjects = pets.map(
       (pet) =>
-        new Pet(pet.id, pet.name, pet.species, pet.breed, pet.age, pet.status)
+        new Pet(pet.id, pet.name, pet.species, pet.breed, pet.age, pet.status, pet.createdAt, pet.updatedAt)
     );
     // Apply filter if species is provided
     if (species) {
@@ -58,6 +58,8 @@ class PetClass {
       petData.breed,
       petData.age,
       petData.status,
+      petData.createdAt,
+      petData.updatedAt
     );
   }
 
@@ -72,6 +74,8 @@ class PetClass {
       petData.breed,
       petData.age,
       petData.status,
+      new Date().toISOString(),
+      new Date().toISOString()
     );
     newPet.validate();
     pets.push(newPet.toJSON());
@@ -92,6 +96,8 @@ class PetClass {
       updatedData.breed,
       updatedData.age,
       updatedData.status,
+      null,
+      new Date().toDateString()
     );
     updatedPet.validate();
     pets[petIndex] = updatedPet.toJSON();
