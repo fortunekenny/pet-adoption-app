@@ -7,12 +7,18 @@ class PetController {
 
   async getAllPets(req, res) {
     try {
-      const pets = await this.petClass.findAllPets();
-      res.status(200).json(pets);
+      const species = req.query.species; // Get species from query param
+      const pets = await this.petClass.findAllPets(species);
+      res.status(200).json({
+        success: true,
+        count: pets.length,
+        data: pets
+      });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
   }
+
 
   async getPetById(req, res) {
     try {
